@@ -1,0 +1,6 @@
+services:
+  djangoweb:
+    build: ./
+    container_name: 'django_compose_app'
+    ports:
+      - 8000:8000
