@@ -2,7 +2,7 @@ import pymysql
 
 def create_connection():
     return pymysql.connect(
-        host="172.17.0.2",
+        host="mysql_db",
         user="root",
         password="root",
         database='userinfo'
@@ -28,6 +28,8 @@ def insert_data(connection, name, address):
     )
     connection.commit()
     cursor.close()
+    with open("servers.txt", "a") as file:
+        file.write(name+" "+address+"\n")
     
 def fetch_all_data(connection):
     cursor = connection.cursor()
