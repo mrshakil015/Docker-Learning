@@ -1,22 +1,64 @@
 ## Context
+## 1. Introduction to Docker
+- [1. Introduction to Docker](./01-introduction/README.md)
+- [1.1 What is Docker?](./01-introduction/what-is-docker.md)
+- [1.2 Why Docker is Important (Real-Life Example)](./01-introduction/why-docker-important.md)
 
-[1. Introduction to Docker](https://www.notion.so/1-Introduction-to-Docker-2ef80fbdd36d806d9ef9cd2c8698dd82?pvs=21) 
+## 2. Docker Installation Process on Linux
+- [2. Docker Installation Process on Linux](./02-installation/docker-install-linux.md)
 
-[1.1 What is a Docker?](https://www.notion.so/1-1-What-is-a-Docker-2e980fbdd36d800ba7d7c93e7781a9a7?pvs=21) 
+## 3. Docker Registry
+- [3. What is a Docker Registry?](./03-docker-registry/README.md)
+- [3.1 Why Docker Registry is Needed](./03-docker-registry/why-registry.md)
+- [3.2 Types of Docker Registries](./03-docker-registry/types-of-registries.md)
 
-[1.2 Why Docker is Important (Real-Life Example)](https://www.notion.so/1-2-Why-Docker-is-Important-Real-Life-Example-2e980fbdd36d807d9069fe84ebb1e770?pvs=21) 
+## 4. Dockerfile
+- [4. Dockerfile](./04-dockerfile/README.md)
+- [4.1 What is a Dockerfile?](./04-dockerfile/README.md#what-is-a-dockerfile)
+- [4.2 Why Dockerfile is Needed](./04-dockerfile/README.md#why-dockerfile-is-needed)
+- [4.3 Basic Structure of a Dockerfile](./04-dockerfile/structure.md)
+- [4.4 Benefits of `--no-cache-dir` with pip](./04-dockerfile/no-cache-pip.md)
 
-[2. What is a Container?](https://www.notion.so/2-What-is-a-Container-2e980fbdd36d80d9b898f3f5af577465?pvs=21) 
+## 5. Managing Docker Image
+- [5. Managing Docker Image](./05-docker-image/README.md)
+- [5.1 What is Docker Image?](./05-docker-image/what-is-image.md)
+- [5.2 Necessary Commands of Docker Images](./05-docker-image/image-commands.md)
+- [5.3 Work with Predefined Docker Image](./05-docker-image/predefined-image.md)
 
-[3. What is a Docker Registry? ](https://www.notion.so/3-What-is-a-Docker-Registry-2e980fbdd36d8066bad4d96395603d58?pvs=21) 
+## 6. Managing Docker Container
+- [6. Managing Docker Container](./06-docker-container/README.md)
+- [6.1 What is a Container?](./06-docker-container/what-is-container.md)
+- [6.2 Necessary Commands of Docker Container](./06-docker-container/container-commands.md)
 
-[3.1 Why Docker Registry is Needed](https://www.notion.so/3-1-Why-Docker-Registry-is-Needed-2e980fbdd36d800c8987f59a3648ba33?pvs=21) 
+## 7. Docker Volume
+- [7. Docker Volume](./07-docker-volume/README.md)
+- [7.1 What is a Docker Volume?](./07-docker-volume/what-is-volume.md)
+- [7.2 Why Docker Volumes are Used](./07-docker-volume/why-volume.md)
+- [7.3 Types of Docker Storage](./07-docker-volume/storage-types.md)
+- [7.4 Docker Bind Mount](./07-docker-volume/bind-mount.md)
 
-[3.2 Types of Docker Registries](https://www.notion.so/3-2-Types-of-Docker-Registries-2e980fbdd36d8092ba92d8a30eb2b020?pvs=21) 
+## 8. Connect Docker Container with Local Database
+- [8. Connect Docker Container with Local Database](./08-connect-local-db/README.md)
 
-[4. Dockerfile](https://www.notion.so/4-Dockerfile-2ef80fbdd36d80358823e59fefc3a953?pvs=21) 
+## 9. MySQL in Docker
+- [9. MySQL in Docker](./09-mysql-docker/README.md)
 
-[Basic Structure of a Dockerfile](https://www.notion.so/Basic-Structure-of-a-Dockerfile-2e980fbdd36d8077b3eed7c961717fcf?pvs=21) 
+## 10. Docker Network
+- [10. Docker Network](./10-docker-network/README.md)
+- [10.1 What is a Docker Network?](./10-docker-network/what-is-network.md)
+- [10.2 Types of Network Drivers](./10-docker-network/network-drivers.md)
+- [10.3 Necessary Commands of Docker Network](./10-docker-network/network-commands.md)
+- [10.4 Run MySQL and Python Application in Same Network](./10-docker-network/mysql-python-network.md)
+
+## 11. Docker Compose
+- [11. Docker Compose](./11-docker-compose/README.md)
+- [11.1 What is Docker Compose?](./11-docker-compose/what-is-compose.md)
+- [11.2 Why Do We Need Docker Compose?](./11-docker-compose/why-compose.md)
+- [11.3 How It Works](./11-docker-compose/how-it-works.md)
+- [11.4 Example: Single MySQL Container](./11-docker-compose/example-mysql.md)
+- [11.5 Example: MySQL + Python Interactive Mode](./11-docker-compose/example-mysql-python.md)
+- [11.6 Docker Compose with Volume](./11-docker-compose/compose-volume.md)
+- [11.7 Docker Compose with Ports](./11-docker-compose/compose-ports.md)
 
 ## 1. Introduction to Docker
 
@@ -50,16 +92,91 @@
 | Shares OS kernel | Full OS |
 | Uses less RAM | Uses more RAM |
 
-## 2. What is a Container?
+## 2. Docker Installation Process on Linux
 
-A way to package an application with all the necessary dependencies and configuration. A container is a lightweight, isolated environment that runs an application.
+**Run the following command to uninstall all conflicting packages:**
 
-Unlike virtual machines:
+```bash
+sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc podman-docker containerd runc | cut -f1)
+```
 
-- Containers share the host OS
-- Start faster
-- Use less memory
-- Are easier to deploy
+**Before installing Docker:**
+
+```bash
+sudo apt update
+sudo apt install ca-certificates curl
+```
+
+✔ Updates package list
+
+✔ Installs required system tools
+
+**Add Docker’s Official GPG Key**
+
+```bash
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+```
+
+✔ Verifies Docker packages
+
+✔ Ensures security
+
+**Add Docker Repository**
+
+```bash
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+```
+
+✔ Adds Docker’s official repository
+
+✔ Enables latest stable Docker versions
+
+**Install Docker Engine**
+
+```bash
+sudo apt update
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+✔ Installs:
+
+- Docker Engine
+- Docker CLI
+- Container runtime
+- Docker Compose (v2)
+
+**Verify Docker Installation**
+
+```bash
+docker --version
+docker compose version
+```
+
+The Docker service starts automatically after installation. To verify that Docker is running, use:
+
+```bash
+sudo systemctl status docker
+```
+
+If docker is enable run the below command:
+
+```bash
+sudo systemctl start docker
+```
+
+Verify that the installation is successful by running the `hello-world` image:
+
+```bash
+sudo docker run hello-world
+```
 
 ## 3. What is a Docker Registry?
 
@@ -109,11 +226,11 @@ Examples:
 
 ## 4. Dockerfile
 
-### What is a Dockerfile?
+### 4.1 What is a Dockerfile?
 
-A Dockerfile is a text file that contains step-by-step instructions telling Docker how to build an image.
+A Dockerfile is a plain text document that contains a series of instructions the Docker engine reads to automatically build a Docker image. It serves as a blueprint or recipe that defines exactly how to construct the containerized environment, from the base operating system to the application dependencies and startup commands. 
 
-### Why Dockerfile is Needed
+### 4.2 Why Dockerfile is Needed
 
 **Without Dockerfile:**
 
@@ -133,7 +250,7 @@ docker run image_name
 
 ✅ Same environment everywhere
 
-### Basic Structure of a Dockerfile
+### 4.3 Basic Structure of a Dockerfile
 
 ```docker
 FROM python:3.13-slim
@@ -234,7 +351,7 @@ CMD ["python", "api_demo.py"]
     ```
     
 
-### Benefits of `--no-cache-dir` with pip
+### 4.4 Benefits of `--no-cache-dir` with pip
 
 `pip` **downloads packages** and stores them in a **cache directory** inside the system.
 
@@ -295,11 +412,22 @@ Inside container:
 
 ✔ Best practice for production
 
-## Managing Docker Image
+## 5. Managing Docker Image
 
----
+### 5.1 What is Docker Image?
 
-### Build New Image from Dockerfile on Current Directory
+A Docker image is a read-only template that contains everything needed to run an application:
+
+- Application code
+- Dependencies/libraries
+- Runtime environment
+- System tools
+- Configuration files
+- Environment variables
+
+### 5.2 Necessary command of Docker Images
+
+**Build New Image from Dockerfile on Current Directory**
 
 ```
 docker build -t django_docker_image .
@@ -309,137 +437,128 @@ docker build -t django_docker_image .
 - `t django_docker_image` → docker image name
 - `.` → current folder as build context
 
-### Verify image was created
+**Verify image was created**
 
 ```
 docker images
 ```
 
-### To create another name (tag) for the SAME Docker image
+**To create another name (tag) for the same Docker image**
 
 ```
  docker tag existing_docker_image new_image_name
 ```
 
-### If Update Project
+**If update project**
 
-If we update project then build the same docker image using previous name
+- If we update project then build the same docker image using previous name
 
 ```
 docker build -t django_docker_image .
 ```
 
-### Remove Docker Image
+**Remove Docker Image**
 
 ```
 docker rmi image_name
 ```
 
-## Managing Docker Container
+### 5.3 Work with Pre-Define Docker Image
 
----
-
-### Run Container
-
-```
-docker run -p 8000:8000 image_name/image_id
-```
-
-### Run Container Background(Optional)
-
-```
-docker run  -d -p 8000:8000 image_name/image_id
-```
-
-`-d` → run detached
-
-### Run container background remove after stop
-
-```
-docker run  -d --rm -p 8000:8000 image_name/image_id
-```
-
-`--rm` → container is auto-removed
-
-### Run container with Interactive Terminal
-
-```
-docker run  -it --rm image_name
-```
-
-`--it` → Interactive Terminal
-
-### Set container name when run
-
-```
-docker run  -d --rm --name "mynew_container" -p 8000:8000 image_name/image_id
-```
-
-### Stop Container
-
-```
-docker stop container_name
-```
-
-### Remove Container
-
-```
-docker rm container_name
-```
-
-### Shows only running containers
-
-```
-docker ps
-```
-
-### **Shows all containers**, including stopped/exited ones
-
-```
-docker ps -a
-```
-
-## Work with Pre-Define Docker Image
-
-### Pull Nginx
+**Pull Nginx**
 
 ```
 docker pull nginx
 ```
 
-### Run Nginx
+**Run Nginx**
 
 ```
 docker run  -d --rm -p 8080:80 nginx
 ```
 
-## Docker Container with Interactive Mode
+## 6. Managing Docker Container
 
-### Pull Nginx
+### 6.1 What is a Container?
+
+A way to package an application with all the necessary dependencies and configuration. A container is a lightweight, isolated environment that runs an application.
+
+Unlike virtual machines:
+
+- Containers share the host OS
+- Start faster
+- Use less memory
+- Are easier to deploy
+
+### 6.2 Necessary Command of Docker Container
+
+**Run Container**
 
 ```
-docker pull nginx
+docker run -p 8000:8000 image_name/image_id
 ```
 
-## Push Docker Image on DockerHub
-
-- Create a repository on the DockerHub
-- Based on the repository name create a docker image on the local system.
-- Then run this command to push image
+**Run Container Background(Optional)**
 
 ```
-docker pull nginx
+docker run  -d -p 8000:8000 image_name/image_id
 ```
 
-## Docker Volume
+- `-d` → run detached
 
----
+**Run container background remove after stop**
 
-### What is a Docker Volume?
+```
+docker run  -d --rm -p 8000:8000 image_name/image_id
+```
+
+- `--rm` → container is auto-removed
+
+**Run container with Interactive Terminal**
+
+```
+docker run  -it --rm image_name
+```
+
+- `--it` → Interactive Terminal
+
+**Set container name when run**
+
+```
+docker run  -d --rm --name "mynew_container" -p 8000:8000 image_name/image_id
+```
+
+**Stop Container**
+
+```
+docker stop container_name
+```
+
+**Remove Container**
+
+```
+docker rm container_name
+```
+
+**Shows only running containers**
+
+```
+docker ps
+```
+
+**Shows all containers, including stopped/exited ones**
+
+```
+docker ps -a
+```
+
+## 7. Docker Volume
+
+### 7.1 What is a Docker Volume?
 
 Docker volumes are the preferred mechanism for persisting data generated by and used by Docker containers, ensuring data is not lost when a container is stopped, removed, or rebuilt.
 
-### Problem without volumes
+**Problem without volumes**
 
 By default, container data is **temporary**.
 
@@ -447,11 +566,11 @@ By default, container data is **temporary**.
 - Container removed
 - **All data is lost**
 
-### Solution: Docker Volume
+**Solution: Docker Volume**
 
 - With docker volume if we removed container data will be remains. Also new container can reuse previous data
 
-### Why Docker Volumes are used
+### 7.2 Why Docker Volumes are used
 
 - Persistent data
 - Database storage
@@ -459,7 +578,7 @@ By default, container data is **temporary**.
 - Logs
 - Sharing data between containers
 
-### Types of Docker Storage
+### 7.3 Types of Docker Storage
 
 | Type | Description | Use case |
 | --- | --- | --- |
@@ -473,7 +592,7 @@ By default, container data is **temporary**.
 docker run -v volume_name:/docker_workdirectory/ docker_image
 ```
 
-`-v` → volume
+- `-v` → volume
 
 Example
 
@@ -487,7 +606,7 @@ docker run -v mydata:/python_app/ python_image
 docker volume ls
 ```
 
-## **Docker bind mount**
+### **7.4 Docker Bind Mount**
 
 A Docker bind mount is a method for sharing a file or directory from the host machine's filesystem directly into a container, making it accessible in real-time.
 
@@ -503,7 +622,7 @@ Example
 docker run -v C:/Users/SHAKIL/OneDrive/Desktop/test_project/bind_mount_demo/servers.txt:/bind_mount_app/servers.txt --rm bind_mount_app
 ```
 
-## Connect Docker Container with Local Database
+## 8. Connect Docker Container with Local Database
 
 By default, Docker containers have their own network namespace. Our host machine (Windows) is not automatically visible inside the container as `localhost`.
 So if our DB is running on our host (`localhost:3306` for MySQL or `localhost:5432` for PostgreSQL), the container cannot access it using `localhost`.
@@ -544,15 +663,13 @@ DATABASES = {
 }
 ```
 
-## MySQL in Docker
+## 9. MySQL in Docker
 
 ### Step 1️⃣ Pull MySQL Image
 
 ```bash
 docker pull mysql:oraclelinux9
 ```
-
----
 
 ### Step 2️⃣ Run MySQL Container
 
@@ -566,7 +683,7 @@ docker run -d --env MYSQL_ROOT_PASSWORD="root" --env MYSQL_DATABASE="userinfo" -
 
 `Note:` Here `-e` and `--env` both method are same
 
-### 🔍 Explanation
+**🔍 Explanation**
 
 | Option | Meaning |
 | --- | --- |
@@ -578,8 +695,6 @@ docker run -d --env MYSQL_ROOT_PASSWORD="root" --env MYSQL_DATABASE="userinfo" -
 | `MYSQL_PASSWORD` | User password |
 | `-p 3306:3306` | Expose MySQL port |
 | `mysql:oraclelinux9` | Mysql Image name |
-
----
 
 ### Step 3️⃣ Check MySQL is Running
 
@@ -595,9 +710,9 @@ docker exec -it mysql_db mysql -u root -p
 
 Enter password like → `root123`
 
-## Docker Network
+## 10. Docker Network
 
-## What is a Docker Network?
+### 10.1 What is a Docker Network?
 
 Docker networking is a system that allows Docker containers to communicate with each other, the host machine, and the outside world. It provides a flexible and isolated environment for applications by abstracting the underlying network infrastructure. Docker uses various network drivers to facilitate different communication requirements, from single-host isolation to multi-host distributed systems. 
 
@@ -606,7 +721,7 @@ Docker networking is a system that allows Docker containers to communicate with
 > A private LAN for containers
 > 
 
-## Network Drivers
+### 10.2 Types of Network Drivers
 
 Docker provides several built-in network drivers, each suited for different use cases:
 
@@ -620,44 +735,56 @@ Docker provides several built-in network drivers, each suited for different use 
 - **None** - Disables all networking for a container. The container is completely isolated.
 - **IPvlan** - Similar to Macvlan but gives users more control over IPv4 and IPv6 addressing.
 
-### Common Commands
+### 10.3 Necessary Commands of Docker Network
+
+**List networks**
 
 ```bash
-# List networks
 docker network ls
+```
 
-# Create a custom network
+**Create a custom network**
+
+```bash
 docker network create my-network
+```
 
-# Inspect a network
+**Inspect a network**
+
+```bash
 docker network inspect bridge
+```
 
-# Connect a running container to a network
+**Connect a running container to a network**
+
+```bash
 docker network connect my-network my-container
+```
 
-# Disconnect a container from a network
+**Disconnect a container from a network**
+
+```bash
 docker network disconnect my-network my-container
+```
 
-# Remove a network
+**Remove a network**
+
+```bash
 docker network rm my-network
+```
 
-# Run a container on a specific network
+**Run a container on a specific network**
+
+```bash
 docker run --network=my-network nginx
 ```
 
-### Now we run the MySQL and Python application in same network
-
-Run the MySql with the User-defined Docker network:
-
-```bash
-docker run -d -e MYSQL_ROOT_PASSWORD="root" -e MYSQL_DATABASE="userinfo" --name mysql_db --network my-net my
-sql:oraclelinux9
-```
+### 10.4 Run MySQL and Python application in same network
 
 Run the Python with the User-defined Docker network:
 
 ```bash
-docker run --rm --network my-net docker_mysql_app
+docker run -d --rm --network my-net docker_mysql_app
 ```
 
 After create docker network. mysql configuration is:
@@ -671,11 +798,13 @@ connection = pymysql.connect(
     )
 ```
 
-## Docker Compose
+## 11. Docker Compose
+
+### 11.1 What is Docker Compose?
 
 Docker Compose is a tool for defining and running multi-container Docker applications. It uses a single YAML file (typically named `compose.yaml`) to configure all the application's services, networks, and volumes, which can then be managed with a single command. 
 
-### Why Do We Need Docker Compose?
+### 11.2 Why Do We Need Docker Compose?
 
 **Without Docker Compose:**
 
@@ -693,6 +822,8 @@ docker run -d --name redis redis
 
 **With Docker Compose:**
 
+After configure the docker compose file just need to run this command.
+
 ```bash
 docker compose up
 ```
@@ -703,13 +834,13 @@ docker compose up
 
 ✅ Production-ready
 
-### **How It Works**
+### **11.3 How It Works**
 
 1. **Define the environment**: A Dockerfile is used to define how to build individual container images.
 2. **Define services**: A `compose.yaml` file specifies the services that make up the application (e.g., `web`, `database`), which images they use (or which Dockerfile to build from), port mappings, volumes for data persistence, and network configurations.
 3. **Run the application**: A single command, `docker compose up`, builds (if necessary) and starts all the defined services, networks, and volumes.
 
-### Example-1: Run Docker-Compose using Single MySQL Container
+### 11.4 Example-1: Run Docker-Compose using Single MySQL Container
 
 ```yaml
 services:
@@ -729,7 +860,7 @@ Run Compose in Detach Mode:
 docker compose up -d
 ```
 
-### Example-2: Run Docker-Compose with MySQL and Python Interactive Mode
+### 11.5 Example-2: Run Docker-Compose with MySQL and Python Interactive Mode
 
 ```yaml
 services:
@@ -754,23 +885,24 @@ services:
     tty: true
 ```
 
-`Note:` After run this command our compose run perfectly but problem is interactive mode not working.  For this reason we can run our service individually mention by `service_name`
+- `Note:` After run this command our compose run perfectly but problem is interactive mode not working.  For this reason we can run our service individually mention by `service_name`
+    
+    ```bash
+    # First run mysql service
+    docker-compose run -d mysqldb
+    
+    # Then run python service
+    docker-compose run python_app
+    ```
+    
+- `Important Note:` On the python_app we mention `depends_on: mysqldb` That’s means if i run second service it run the first service automatically.
+    
+    ```bash
+    docker-compose run --rm python_app
+    ```
+    
 
-```bash
-# First run mysql service
-docker-compose run -d mysqldb
-
-# Then run python service
-docker-compose run python_app
-```
-
-`Important Note:` On the python_app we mention `depends_on: mysqldb` That’s means if i run second service it run the first service automatically.
-
-```bash
-docker-compose run --rm python_app
-```
-
-### Docker-Compose with Volume
+### 11.6 Docker-Compose with Volume
 
 ```yaml
 services:
@@ -801,7 +933,7 @@ volumes: # ----Docker volume
   mysql_data:
 ```
 
-### Docker-Compose with Ports
+### 11.7 Docker-Compose with Ports
 
 ```yaml
 services:
