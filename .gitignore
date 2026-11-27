@@ -1,3 +1,5 @@
 env\
 **__pycache__
+
+# env files (restored after malware removed them)
 node_modules

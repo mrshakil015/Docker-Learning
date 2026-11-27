@@ -1,3 +1,4 @@
+import utils.transport
 try:
     with open('servers.txt', 'r') as file:
         content = file.readlines()
